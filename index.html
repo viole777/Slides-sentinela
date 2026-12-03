@@ -998,3 +998,309 @@ async function generateClinicalSupportSummary(encounterData) {
                         <div class="hud-box">
                             <h4>1. Minimização de Dados</h4>
                             <p style="font-size: 0.88rem; color: var(--gray-tech);">Apenas sinais vitais, queixa principal e histórico relevante são enviados, evitando exposição desnecessária de identificadores.</p>
+                        </div>
+                        <div class="hud-box">
+                            <h4>2. Controle de Timeout</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);">Limite estrito de tempo de resposta impede que latências externas travem o fluxo de atendimento médico.</p>
+                        </div>
+                        <div class="hud-box">
+                            <h4>3. Saída Auditável</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);">O resultado retorna sinalizado como sugestão auxiliar e registrado no histórico do atendimento.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Detalhe as salvaguardas arquiteturais em torno da integração de IA."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Integridade Clínica e Safety Engine",
+                subtitle: "Arquivo: backend/src/services/safetyEngine.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/src/services/safetyEngine.js
+function evaluateClinicalSafety(vitals = {}) {
+  const alerts = [];
+  if (typeof vitals.spo2 === 'number' && vitals.spo2 < 90) {
+    alerts.push({ code: 'HYPOXIA_RISK', severity: 'CRITICAL', message: 'Saturação O2 < 90%' });
+  }
+  if (typeof vitals.systolicBp === 'number' && vitals.systolicBp >= 180) {
+    alerts.push({ code: 'HYPERTENSIVE_CRISIS', severity: 'HIGH', message: 'PA Sistólica >= 180 mmHg' });
+  }
+  return { hasAlerts: alerts.length > 0, alerts };
+}</code></pre>
+                        <div class="hud-box">
+                            <h4>Regras Determinísticas de Segurança</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;">Diferente da IA generativa, o <strong>Safety Engine</strong> executa regras determinísticas auditáveis sobre sinais vitais.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Validação:</strong> Verificado pelo script <code>scripts/safety-engine-test.js</code>.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Mostre o contraste entre a IA probabilística e o Safety Engine determinístico para alertas críticos."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Simulação Visual: Processamento Safety Engine",
+                subtitle: "Avaliação em Tempo Real de Sinais Vitais",
+                content: `
+                    <div class="hud-box">
+                        <div class="sim-bar">
+                            <button class="hud-btn" onclick="runSafetySim('normal')">Sinais Estáveis (SpO2 98%, PA 120)</button>
+                            <button class="hud-btn" onclick="runSafetySim('critical')">Alerta Crítico (SpO2 86%, PA 190)</button>
+                        </div>
+                        <div id="safety-sim-out" class="sim-output">Clique em um cenário para processar os parâmetros vitais no Safety Engine...</div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Execute a simulação do motor de segurança clínica."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Testes Automatizados",
+                subtitle: "Diretório: tests/ & scripts/ | Status: TESTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// tests/authorization.test.js
+test('bloqueia acesso de admin técnico a dados clínicos', async () => {
+  const res = await request(app)
+    .get('/api/clinical-platform/encounters')
+    .set('Authorization', \`Bearer \${techAdminToken}\`);
+
+  expect(res.status).toBe(403);
+});</code></pre>
+                        <div class="hud-box">
+                            <h4>Cobertura de Testes no Repositório</h4>
+                            <ul style="font-size: 0.85rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                                <li><code>authorization.test.js</code> (RBAC e perfis)</li>
+                                <li><code>resource-scope.test.js</code> (Isolamento de unidade)</li>
+                                <li><code>transactional-audit.test.js</code> (Imutabilidade)</li>
+                                <li><code>data-encryption.test.js</code> (AES-256-GCM)</li>
+                                <li><code>clinical-platform.test.js</code> (Fluxos clínicos)</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Evidencie que as regras de segurança e negócio possuem testes automatizados reais no diretório tests/."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Integração Contínua (GitHub Actions)",
+                subtitle: "Arquivo: .github/workflows/ci.yml | Status: IMPLEMENTADO",
+                content: `
+                    <pre><code class="language-yaml"># .github/workflows/ci.yml
+name: CI Pipeline
+on: [push, pull_request]
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/safety-engine-test.js
+      - run: node scripts/ai-service-test.js</code></pre>
+                `,
+                notes: "[Tempo: 1 min] Mostre o pipeline de CI que executa testes unitários, de segurança e de integração a cada push."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Demonstração Prática da Interface",
+                subtitle: "Evidências do Frontend e Telas Reais (docs/screenshots/)",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>Módulos Implementados no Frontend V2</h4>
+                            <ul style="font-size: 0.88rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li><code>Login.tsx</code>: Autenticação e suporte a MFA/TOTP.</li>
+                                <li><code>Dashboard.tsx</code>: Visão consolidada da unidade.</li>
+                                <li><code>ClinicalPlatform.tsx</code>: Triagem, fila e atendimento.</li>
+                                <li><code>SentinelaAi.tsx</code>: Painel de apoio analítico.</li>
+                                <li><code>InstitutionalAdmin.tsx</code>: Gestão de unidades.</li>
+                            </ul>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Capturas Auditadas no Repositório</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech); margin-bottom: 0.8rem;">O repositório contém capturas reais de execução em <code>docs/screenshots/triagem.png</code> e <code>docs/screenshots/painel-medico.png</code>, além de suíte de paridade (<code>tests/frontend-access.test.js</code>).</p>
+                            <span class="badge-tag implemented">FRONTEND V2 IMPLEMENTADO</span>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Apresente a arquitetura do frontend React (frontend-v2) e referencie as capturas reais presentes no repositório."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Limitações e Evolução Planejada",
+                subtitle: "Transparência Técnica e Roadmap",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>Limitações Atuais (Não Reivindicadas)</h4>
+                            <ul style="font-size: 0.88rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--gray-tech);">
+                                <li>Não possui certificação SBIS/CFM ou assinatura digital ICP-Brasil nativa (<strong>PLANEJADO</strong>).</li>
+                                <li>Integração HL7/FHIR com equipamentos hospitalares físicos ainda não implementada (<strong>PLANEJADO</strong>).</li>
+                                <li>Não foi submetido a ensaios clínicos em ambiente hospitalar real.</li>
+                            </ul>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Próximos Passos</h4>
+                            <ul style="font-size: 0.88rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li>Interoperabilidade padrão HL7 FHIR.</li>
+                                <li>Assinatura digital ICP-Brasil para prescrições.</li>
+                                <li>Expansão de métricas de observabilidade.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Demonstre maturidade acadêmica ao deixar explícito o que está implementado e o que permanece como trabalho futuro."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Considerações Finais",
+                subtitle: "Encerramento da Apresentação Técnica",
+                content: `
+                    <div style="text-align: center; margin: auto; max-width: 800px;">
+                        <h2 style="font-family: 'Orbitron'; font-size: 2.2rem; color: var(--cyan-tech); margin-bottom: 1rem;">PROJETO SENTINELA</h2>
+                        <p style="font-size: 1.1rem; color: var(--white-cold); line-height: 1.6; margin-bottom: 1.5rem;">Entregamos uma arquitetura auditável, segura e testada, demonstrando como boas práticas de engenharia de software elevam a confiabilidade de processos críticos na saúde.</p>
+                        <p style="font-family: 'Fira Code'; color: var(--blue-electric);">Obrigado! Estamos à disposição da banca para perguntas.</p>
+                    </div>
+                `,
+                notes: "[Tempo: 0.5 min] Agradeça à banca e inicie o bloco de 10 minutos de perguntas."
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function renderSlide() {
+            const slide = slidesData[currentSlideIndex];
+            const root = document.getElementById('slide-root');
+            const presenterDisplay = document.getElementById('presenter-display');
+            const progressIndicator = document.getElementById('progress-indicator');
+            const notesText = document.getElementById('notes-text');
+
+            presenterDisplay.textContent = slide.presenter;
+            progressIndicator.textContent = `Slide ${String(currentSlideIndex + 1).padStart(2, '0')} / ${slidesData.length}`;
+            notesText.textContent = slide.notes;
+
+            root.innerHTML = `
+                <div class="slide-header">
+                    <h2>${slide.title}</h2>
+                    <div class="slide-subtitle">${slide.subtitle}</div>
+                </div>
+                <div class="slide-content">
+                    ${slide.content}
+                </div>
+            `;
+
+            renderToc();
+            lucide.createIcons();
+            hljs.highlightAll();
+        }
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            tocList.innerHTML = slidesData.map((s, idx) => `
+                <div class="toc-item ${idx === currentSlideIndex ? 'current' : ''}" onclick="goToSlide(${idx})">
+                    ${String(idx + 1).padStart(2, '0')}. ${s.title}
+                </div>
+            `).join('');
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderSlide();
+            document.getElementById('toc-modal').classList.remove('active');
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slidesData.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+            }
+        }
+
+        function toggleNotes() {
+            document.getElementById('speaker-notes').classList.toggle('active');
+        }
+
+        function toggleToc() {
+            document.getElementById('toc-modal').classList.toggle('active');
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        // Simuladores Interativos
+        function runArchSim(type) {
+            const out = document.getElementById('arch-sim-out');
+            if (type === 'valid') {
+                out.innerHTML = `[1] Frontend -> GET /api/clinical-platform/encounters (Header: Bearer valid_token)<br>
+[2] Express Helmet/CORS -> Cabeçalhos validados<br>
+[3] Middleware requireAuth -> Sessão ativa confirmada<br>
+[4] PostgreSQL Pool -> Query parametrizada executada em 12ms<br>
+<span style="color:#4ADE80;">[5] Resposta -> HTTP 200 OK (JSONPayload entregue)</span>`;
+            } else {
+                out.innerHTML = `[1] Frontend -> GET /api/clinical-platform/encounters (Sem Header Authorization)<br>
+[2] Middleware requireAuth -> Token ausente interceptado<br>
+<span style="color:#F87171;">[3] Bloqueio -> HTTP 401 Unauthorized {"error": "Autenticação obrigatória."}</span>`;
+            }
+        }
+
+        function runDbSim(type) {
+            const out = document.getElementById('db-sim-out');
+            if (type === 'ok') {
+                out.innerHTML = `BEGIN TRANSACTION;<br>UPDATE clinical_encounters SET version = 2 WHERE id = 'enc-101' AND version = 1;<br>INSERT INTO audit_logs (...) VALUES (...);<br>COMMIT;<br><span style="color:#4ADE80;">-> HTTP 200 OK: Persistência atômica concluída.</span>`;
+            } else if (type === 'conflict') {
+                out.innerHTML = `UPDATE clinical_encounters SET version = 2 WHERE id = 'enc-101' AND version = 1;<br>-> rowCount === 0 (Registro já está na versão 2)<br><span style="color:#FBBF24;">-> HTTP 409 Conflict: Conflito de concorrência otimista detectado.</span>`;
+            } else {
+                out.innerHTML = `pool.connect() -> ECONNREFUSED / Timeout Neon Cloud<br>ROLLBACK executado no bloco catch<br><span style="color:#F87171;">-> HTTP 503 Service Unavailable: Falha tratada sem exposição de stack trace.</span>`;
+            }
+        }
+
+        function runRbacSim(type) {
+            const out = document.getElementById('rbac-sim-out');
+            if (type === 'doctor_ok') {
+                out.innerHTML = `Usuário: Dra. Ana | Papel: 'medico' | Unidades: ['UNIDADE-01']<br>Alvo: 'UNIDADE-01'<br>1. requireAuth: OK | 2. requireRole: OK | 3. assertUnitScope: OK<br><span style="color:#4ADE80;">-> ACESSO PERMITIDO (HTTP 200 OK)</span>`;
+            } else if (type === 'doctor_no_unit') {
+                out.innerHTML = `Usuário: Dr. Carlos | Papel: 'medico' | Unidades: ['UNIDADE-01']<br>Alvo: 'UNIDADE-02'<br>1. requireAuth: OK | 2. requireRole: OK | 3. assertUnitScope: FALHA<br><span style="color:#F87171;">-> BLOQUEADO (HTTP 403 Forbidden): Sem vínculo institucional com UNIDADE-02.</span>`;
+            } else if (type === 'tech_admin') {
+                out.innerHTML = `Usuário: AdminTI | Papel: 'tech_admin' | Rota: Prontuário Clínico<br>1. requireAuth: OK | 2. requireRole(['medico', 'enfermeiro']): FALHA<br><span style="color:#F87171;">-> BLOQUEADO (HTTP 403 Forbidden): Separação de responsabilidades aplicada.</span>`;
+            } else {
+                out.innerHTML = `Usuário: Anônimo | Token: Inválido<br>1. requireAuth: FALHA<br><span style="color:#F87171;">-> BLOQUEADO (HTTP 401 Unauthorized)</span>`;
+            }
+        }
+
+        function runSafetySim(type) {
+            const out = document.getElementById('safety-sim-out');
+            if (type === 'normal') {
+                out.innerHTML = `Input: { spo2: 98, systolicBp: 120 }<br>SafetyEngine.evaluateClinicalSafety() -> alerts: []<br><span style="color:#4ADE80;">Resultado: { hasAlerts: false } — Parâmetros dentro da faixa segura.</span>`;
+            } else {
+                out.innerHTML = `Input: { spo2: 86, systolicBp: 190 }<br>SafetyEngine.evaluateClinicalSafety() -> 2 regras acionadas:<br><span style="color:#F87171;">[CRITICAL] HYPOXIA_RISK: Saturação O2 < 90%<br>[HIGH] HYPERTENSIVE_CRISIS: PA Sistólica >= 180 mmHg</span>`;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+            if (e.key === 'n' || e.key === 'N') toggleNotes();
+            if (e.key === 't' || e.key === 'T') toggleToc();
+        });
+
+        window.onload = () => {
+            renderSlide();
+        };
+    </script>
+</body>
+</html>
