@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Sentinela — Apresentação Técnica TCC</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Highlight.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-deep: #05080D;
+            --bg-petroleum: #0B1924;
+            --cyan-tech: #27D9E8;
+            --blue-electric: #3478FF;
+            --white-cold: #EAF4F8;
+            --gray-tech: #8295A3;
+            --glass-bg: rgba(11, 25, 36, 0.75);
+            --glass-border: rgba(39, 217, 232, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--white-cold);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HUD Background Grid Effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(39,217,232,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(39,217,232,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header.hud-header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            background: var(--bg-petroleum);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-area h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--cyan-tech);
+        }
+
+        .presenter-badge {
+            background: rgba(52, 120, 255, 0.15);
+            border: 1px solid var(--blue-electric);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--cyan-tech);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        main.slide-container {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        .slide-card {
+            width: 100%;
+            max-width: 1320px;
+            height: 100%;
+            max-height: 760px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2.2rem 2.8rem;
+            box-shadow: 0 0 40px rgba(5, 8, 13, 0.85), inset 0 0 25px rgba(39, 217, 232, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(16px);
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-header {
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid rgba(39, 217, 232, 0.15);
+            padding-bottom: 0.8rem;
+        }
+
+        .slide-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.7rem;
+            color: var(--white-cold);
+            margin-bottom: 0.4rem;
+        }
+
+        .slide-subtitle {
+            color: var(--cyan-tech);
+            font-size: 0.9rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .slide-content {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding-right: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            height: 100%;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            align-items: stretch;
+        }
+
+        .hud-box {
+            background: rgba(5, 8, 13, 0.55);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 1.2rem;
+        }
+
+        .hud-box h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyan-tech);
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        pre {
+            margin: 0;
+            height: 100%;
+        }
+
+        pre code {
+            font-family: 'Fira Code', monospace !important;
+            font-size: 0.82rem !important;
+            border-radius: 8px;
+            border: 1px solid rgba(52, 120, 255, 0.3);
+            max-height: 410px;
+            line-height: 1.45;
+        }
+
+        footer.hud-footer {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            border-top: 1px solid var(--glass-border);
+            background: var(--bg-petroleum);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        button.hud-btn {
+            background: transparent;
+            border: 1px solid var(--cyan-tech);
+            color: var(--cyan-tech);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        button.hud-btn:hover {
+            background: var(--cyan-tech);
+            color: var(--bg-deep);
+            box-shadow: 0 0 15px rgba(39, 217, 232, 0.4);
+        }
+
+        .progress-indicator {
+            font-family: 'Fira Code', monospace;
+            color: var(--gray-tech);
+            font-size: 0.9rem;
+        }
+
+        /* Speaker Notes Panel */
+        .speaker-notes-panel {
+            position: fixed;
+            bottom: 75px;
+            right: 2.5rem;
+            width: 480px;
+            background: rgba(5, 8, 13, 0.96);
+            border: 1px solid var(--blue-electric);
+            border-radius: 8px;
+            padding: 1.2rem;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 0 30px rgba(52, 120, 255, 0.35);
+        }
+
+        .speaker-notes-panel.active {
+            display: block;
+        }
+
+        .speaker-notes-panel h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--blue-electric);
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .speaker-notes-panel p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--white-cold);
+        }
+
+        .badge-tag {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'Fira Code', monospace;
+        }
+        .badge-tag.implemented { background: rgba(39,217,232,0.15); color: var(--cyan-tech); border: 1px solid var(--cyan-tech); }
+        .badge-tag.tested { background: rgba(52,120,255,0.15); color: var(--blue-electric); border: 1px solid var(--blue-electric); }
+        .badge-tag.warning { background: rgba(255,170,0,0.15); color: #FFAA00; border: 1px solid #FFAA00; }
+
+        /* Index Modal */
+        .toc-modal {
+            position: fixed;
+            top: 75px;
+            left: 2.5rem;
+            width: 420px;
+            max-height: 75vh;
+            overflow-y: auto;
+            background: rgba(5, 8, 13, 0.96);
+            border: 1px solid var(--cyan-tech);
+            border-radius: 8px;
+            padding: 1.2rem;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 0 30px rgba(39, 217, 232, 0.3);
+        }
+        .toc-modal.active { display: block; }
+        .toc-item {
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--gray-tech);
+            transition: color 0.2s;
+        }
+        .toc-item:hover, .toc-item.current {
+            color: var(--cyan-tech);
+            font-weight: 600;
+        }
+
+        /* Interactive Flow Simulators */
+        .sim-bar {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .sim-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            background: #030508;
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 6px;
+            min-height: 110px;
+            color: var(--cyan-tech);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hud-header">
+        <div class="logo-area">
+            <i data-lucide="shield-alert" style="color: var(--cyan-tech);"></i>
+            <h1>SENTINELA // TCC PRESENTATION</h1>
+        </div>
+        <div id="presenter-display" class="presenter-badge">Parte 1: Luiz Guilherme (Backend)</div>
+        <div class="header-actions">
+            <button class="hud-btn" onclick="toggleToc()"><i data-lucide="list"></i> Sumário</button>
+            <button class="hud-btn" onclick="toggleNotes()"><i data-lucide="mic"></i> Notas (N)</button>
+            <button class="hud-btn" onclick="toggleFullScreen()"><i data-lucide="maximize"></i> Tela Cheia</button>
+        </div>
+    </header>
+
+    <div id="toc-modal" class="toc-modal">
+        <h4 style="font-family: 'Orbitron'; color: var(--cyan-tech); margin-bottom: 0.8rem;">Índice da Apresentação</h4>
+        <div id="toc-list"></div>
+    </div>
+
+    <main class="slide-container">
+        <div id="slide-root" class="slide-card">
+            <!-- Renderizado dinamicamente via JS -->
+        </div>
+    </main>
+
+    <footer class="hud-footer">
+        <div class="nav-controls">
+            <button class="hud-btn" onclick="prevSlide()"><i data-lucide="chevron-left"></i> Anterior</button>
+            <button class="hud-btn" onclick="nextSlide()">Próximo <i data-lucide="chevron-right"></i></button>
+        </div>
+        <div id="progress-indicator" class="progress-indicator">Slide 01 / 33</div>
+    </footer>
+
+    <div id="speaker-notes" class="speaker-notes-panel">
+        <h4><span>Notas do Apresentador</span> <i data-lucide="x" style="cursor: pointer;" onclick="toggleNotes()"></i></h4>
+        <p id="notes-text">Carregando notas...</p>
+    </div>
+
+    <!-- Highlight.js Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        const slidesData = [
+            // ================= PARTE 1: LUIZ GUILHERME (Slides 1 a 9) =================
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Projeto Sentinela",
+                subtitle: "Plataforma de Gestão e Apoio à Segurança de Processos em Ambientes de Saúde",
+                content: `
+                    <div style="text-align: center; margin: auto;">
+                        <h2 style="font-family: 'Orbitron'; font-size: 3rem; color: var(--cyan-tech); margin-bottom: 1rem; letter-spacing: 3px;">SENTINELA</h2>
+                        <p style="font-size: 1.25rem; color: var(--white-cold); margin-bottom: 2rem;">Engenharia de Software, Rastreabilidade e Segurança Clínica em Tempo Real</p>
+                        <div style="display: flex; justify-content: center; gap: 1rem;">
+                            <span class="badge-tag implemented">IMPLEMENTADO</span>
+                            <span class="badge-tag tested">TESTADO EM CI/CD</span>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Cumprimente a banca examinadora. Apresente o Projeto Sentinela como uma solução de engenharia focada em mitigar falhas operacionais e apoiar a segurança clínica em hospitais."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Equipe e Divisão Técnica",
+                subtitle: "40 Minutos de Apresentação + 10 Minutos de Arguição",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+                                <li style="border-left: 3px solid var(--cyan-tech); padding-left: 1rem;"><strong>1. Luiz Guilherme (10 min):</strong> Arquitetura, Servidor Express & Core</li>
+                                <li style="border-left: 3px solid var(--blue-electric); padding-left: 1rem;"><strong>2. Fernanda (10 min):</strong> PostgreSQL, Migrações & Endpoints REST</li>
+                                <li style="border-left: 3px solid var(--cyan-tech); padding-left: 1rem;"><strong>3. Maria Clara (10 min):</strong> Cibersegurança, RBAC & Auditoria</li>
+                                <li style="border-left: 3px solid var(--blue-electric); padding-left: 1rem;"><strong>4. Felipe (10 min):</strong> IA de Apoio, Safety Engine & Testes</li>
+                            </ul>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Repositório Auditado (Branch: main)</h4>
+                            <p style="font-family: 'Fira Code'; font-size: 0.85rem; color: var(--cyan-tech); margin-bottom: 1rem;">https://github.com/viole777/Projeto-Sentinela</p>
+                            <p style="font-size: 0.9rem; color: var(--gray-tech); line-height: 1.5;">Todo o código-fonte exibido nesta apresentação foi extraído diretamente da base real do projeto, classificado conforme seu estado de implementação e validação.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Apresente os quatro integrantes e a divisão modular da exposição técnica."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "O Problema Motivador",
+                subtitle: "Gargalos Operacionais e Riscos em Ambientes Hospitalares",
+                content: `
+                    <div class="grid-3">
+                        <div class="hud-box">
+                            <h4>Fragmentação de Dados</h4>
+                            <p style="font-size: 0.9rem; color: var(--gray-tech); line-height: 1.5;">Sistemas legados isolados dificultam o acompanhamento contínuo desde a triagem até a internação ou alta.</p>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Falhas de Controle e Auditoria</h4>
+                            <p style="font-size: 0.9rem; color: var(--gray-tech); line-height: 1.5;">Ausência de isolamento estrito por unidade institucional e falta de trilhas imutáveis de ações críticas.</p>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Sobrecarga na Decisão</h4>
+                            <p style="font-size: 0.9rem; color: var(--gray-tech); line-height: 1.5;">Necessidade de alertas automatizados de parâmetros vitais críticos e apoio analítico na triagem.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Contextualize os problemas reais da área da saúde que fundamentam a arquitetura do Sentinela."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Objetivo e Proposta do Sistema",
+                subtitle: "Arquitetura Orientada à Confiabilidade",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>O que o Sentinela Entrega</h4>
+                            <ul style="padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.92rem;">
+                                <li>Gestão unificada de triagem, filas, prontuários e leitos.</li>
+                                <li>Controle de acesso granular (RBAC) com escopo por unidade.</li>
+                                <li>Trilha de auditoria append-only no banco de dados.</li>
+                                <li>Motor de regras de segurança (Safety Engine) e apoio de IA.</li>
+                            </ul>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Premissa de Transparência Técnica</h4>
+                            <p style="font-size: 0.9rem; color: var(--gray-tech); line-height: 1.5;">A IA atua exclusivamente como ferramenta auxiliar de apoio à decisão, sem substituir o julgamento clínico do profissional de saúde.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Reforce a proposta de valor e deixe claro o escopo ético e técnico da plataforma."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Visão Geral da Arquitetura",
+                subtitle: "Fluxo em Camadas Desacopladas",
+                content: `
+                    <div class="grid-3">
+                        <div class="hud-box" style="border-color: var(--cyan-tech);">
+                            <h4>1. Camada de Apresentação</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);"><strong>frontend-v2/</strong> (React + TypeScript + Vite + Tailwind) e interfaces operacionais em HTML/JS.</p>
+                        </div>
+                        <div class="hud-box" style="border-color: var(--blue-electric);">
+                            <h4>2. Camada de Aplicação (API)</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);"><strong>backend/</strong> (Node.js + Express) com middlewares de autenticação, RBAC, Safety Engine e serviços de IA.</p>
+                        </div>
+                        <div class="hud-box" style="border-color: var(--cyan-tech);">
+                            <h4>3. Camada de Persistência</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);"><strong>PostgreSQL (Neon)</strong> com migrações SQL versionadas, transações ACID e triggers de auditoria.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Explique a separação clara entre frontend, API RESTful e persistência relacional."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Estrutura Real de Diretórios",
+                subtitle: "Organização Modular do Repositório",
+                content: `
+                    <pre><code class="language-bash">Projeto-Sentinela/
+├── backend/
+│   ├── server.js                  # Entrypoint do servidor Express e middlewares globais
+│   └── src/
+│       ├── config/database.js     # Pool de conexão PostgreSQL
+│       ├── db.js                  # Abstração de persistência, transações e queries
+│       ├── middleware/auth.js     # Verificação de sessão e autorização RBAC
+│       ├── routes/                # clinicalPlatform.js, units.js
+│       └── services/              # aiService.js, safetyEngine.js, auditService.js, totp.js
+├── database/migrations/           # Scripts SQL versionados (10 migrações)
+├── frontend-v2/src/               # Aplicação React/TypeScript (AppShell, Pages, Access)
+└── tests/                         # 13 suítes de testes automatizados</code></pre>
+                `,
+                notes: "[Tempo: 1 min] Mostre à banca como o repositório está organizado de forma limpa e profissional."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Inicialização do Servidor Express",
+                subtitle: "Arquivo: backend/server.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/server.js
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const app = express();
+
+app.use(helmet());
+app.use(cors({ origin: process.env.ALLOWED_ORIGIN || true, credentials: true }));
+app.use(express.json({ limit: '2mb' }));
+
+const PORT = process.env.PORT || 3000;
+if (require.main === module) {
+  app.listen(PORT, () => console.log(\`Sentinela ativo na porta \${PORT}\`));
+}
+module.exports = app;</code></pre>
+                        <div class="hud-box">
+                            <h4>Análise Técnica</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;"><strong>O que faz:</strong> Configura cabeçalhos de segurança (Helmet), políticas de CORS, limite de payload JSON e exporta a instância <code>app</code>.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Por que importa:</strong> O bloco <code>require.main === module</code> permite importar o servidor diretamente nos testes Supertest sem abrir portas duplicadas.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Destaque o uso de Helmet para segurança HTTP e o padrão de exportação do app para testabilidade."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Registro de Middlewares e Rotas",
+                subtitle: "Arquivo: backend/server.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/server.js - Montagem modular de rotas
+const { requireAuth } = require('./src/middleware/auth');
+const clinicalPlatformRoutes = require('./src/routes/clinicalPlatform');
+const unitRoutes = require('./src/routes/units');
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+app.use('/api/units', requireAuth, unitRoutes);
+app.use('/api/clinical-platform', requireAuth, clinicalPlatformRoutes);</code></pre>
+                        <div class="hud-box">
+                            <h4>Análise Técnica</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;"><strong>O que faz:</strong> Expõe endpoint de healthcheck público e protege os domínios de unidades e plataforma clínica com o middleware <code>requireAuth</code>.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Conexão:</strong> Garante que nenhuma requisição alcance os controladores clínicos sem passar antes pela validação de identidade.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Explique como os roteadores são isolados por domínio e protegidos na entrada."
+            },
+            {
+                presenter: "Parte 1: Luiz Guilherme (Backend)",
+                title: "Fluxo de Comunicação da Arquitetura",
+                subtitle: "Simulação Interativa de Requisição End-to-End",
+                content: `
+                    <div class="hud-box">
+                        <div class="sim-bar">
+                            <button class="hud-btn" onclick="runArchSim('valid')">Simular Requisição Válida (200 OK)</button>
+                            <button class="hud-btn" onclick="runArchSim('unauth')">Simular Sem Token (401)</button>
+                        </div>
+                        <div id="arch-sim-out" class="sim-output">Clique em um botão acima para visualizar o rastreamento da requisição pelas camadas do Sentinela...</div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Execute a simulação visual para encerrar a Parte 1 e passar a palavra para a Fernanda."
+            },
+
+            // ================= PARTE 2: FERNANDA (Slides 10 a 17) =================
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Arquitetura de Persistência",
+                subtitle: "PostgreSQL Gerenciado via Neon Cloud",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>Decisões de Engenharia de Dados</h4>
+                            <ul style="padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.92rem;">
+                                <li>Banco relacional PostgreSQL para integridade referencial e transações ACID.</li>
+                                <li>Suporte a colunas <code>JSONB</code> para dados clínicos semiestruturados.</li>
+                                <li>Controle de concorrência otimista (coluna <code>version</code>).</li>
+                                <li>Suporte a modo fallback em memória para testes isolados.</li>
+                            </ul>
+                        </div>
+                        <pre><code class="language-javascript">// backend/src/config/database.js
+const { Pool } = require('pg');
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.NODE_ENV === 'production' 
+    ? { rejectUnauthorized: true } 
+    : { rejectUnauthorized: false }
+});
+
+module.exports = { pool };</code></pre>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Explique a configuração do pool de conexões PostgreSQL e o uso de SSL."
+            },
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Camada de Acesso a Dados (db.js)",
+                subtitle: "Arquivo: backend/src/db.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/src/db.js - Execução Transacional Segura
+async function withTransaction(callback) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await callback(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}</code></pre>
+                        <div class="hud-box">
+                            <h4>Análise Técnica</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;"><strong>O que faz:</strong> Encapsula operações críticas em blocos transacionais <code>BEGIN / COMMIT / ROLLBACK</code>.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Validação:</strong> Validado pela suíte <code>tests/db-transaction.test.js</code> garantindo atomicidade em falhas.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Mostre como a função withTransaction garante que alterações clínicas e logs de auditoria ocorram de forma atômica."
+            },
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Estrutura do Banco e Relacionamentos",
+                subtitle: "Arquivo: database.sql & database/migrations/",
+                content: `
+                    <pre><code class="language-sql">-- database/migrations/20261203_institutional_units.sql
+CREATE TABLE IF NOT EXISTS institutional_units (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(150) NOT NULL,
+    code VARCHAR(50) UNIQUE NOT NULL,
+    active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS user_unit_memberships (
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    unit_id UUID NOT NULL REFERENCES institutional_units(id) ON DELETE CASCADE,
+    role VARCHAR(50) NOT NULL,
+    PRIMARY KEY (user_id, unit_id)
+);</code></pre>
+                `,
+                notes: "[Tempo: 1.5 min] Apresente a modelagem relacional que vincula usuários às unidades institucionais com chaves estrangeiras."
+            },
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Migrações SQL Versionadas",
+                subtitle: "Evolução Incremental do Schema",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>Histórico de Migrações Reais</h4>
+                            <ul style="font-family: 'Fira Code'; font-size: 0.8rem; color: var(--cyan-tech); display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li>20261112_clinical_platform.sql</li>
+                                <li>20261119_audit_append_only.sql</li>
+                                <li>20261119_identity.sql</li>
+                                <li>20261119_optimistic_version.sql</li>
+                                <li>20261119_resource_scope.sql</li>
+                                <li>20261203_institutional_units.sql</li>
+                            </ul>
+                        </div>
+                        <pre><code class="language-sql">-- database/migrations/20261119_optimistic_version.sql
+ALTER TABLE clinical_encounters 
+ADD COLUMN IF NOT EXISTS version INTEGER NOT NULL DEFAULT 1;</code></pre>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Destaque o controle de versão otimista implementado via migração SQL para evitar sobrescrita concorrente de prontuários."
+            },
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Consultas Parametrizadas Anti-Injection",
+                subtitle: "Arquivo: backend/src/routes/clinicalPlatform.js",
+                content: `
+                    <pre><code class="language-javascript">// backend/src/routes/clinicalPlatform.js
+router.get('/encounters', async (req, res) => {
+  try {
+    const { unitId, status } = req.query;
+    const result = await db.query(
+      \`SELECT id, patient_name, risk_level, status, version, created_at
+       FROM clinical_encounters
+       WHERE unit_id = $1 AND ($2::text IS NULL OR status = $2)
+       ORDER BY created_at DESC\`,
+      [unitId, status || null]
+    );
+    return res.status(200).json({ encounters: result.rows });
+  } catch (err) {
+    return res.status(500).json({ error: 'Erro ao consultar atendimentos.' });
+  }
+});</code></pre>
+                `,
+                notes: "[Tempo: 1.5 min] Enfatize o uso exclusivo de placeholders ($1, $2) em todas as queries SQL para neutralizar SQL Injection."
+            },
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Endpoints REST e Controle de Concorrência",
+                subtitle: "Atualização Segura com Verificação de Versão",
+                content: `
+                    <pre><code class="language-javascript">// backend/src/routes/clinicalPlatform.js - Optimistic Locking
+router.put('/encounters/:id', async (req, res) => {
+  const { id } = req.params;
+  const { notes, expectedVersion } = req.body;
+  const result = await db.query(
+    \`UPDATE clinical_encounters
+     SET notes = $1, version = version + 1, updated_at = NOW()
+     WHERE id = $2 AND version = $3
+     RETURNING *\`,
+    [notes, id, expectedVersion]
+  );
+  if (result.rowCount === 0) {
+    return res.status(409).json({ error: 'Conflito de versão: registro alterado por outro usuário.' });
+  }
+  return res.status(200).json(result.rows[0]);
+});</code></pre>
+                `,
+                notes: "[Tempo: 1.5 min] Explique o retorno HTTP 409 Conflict quando dois profissionais tentam editar o mesmo atendimento simultaneamente."
+            },
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Tratamento de Erros e Respostas HTTP",
+                subtitle: "Simulação Visual: Consulta Válida vs Falha vs Erro",
+                content: `
+                    <div class="hud-box">
+                        <div class="sim-bar">
+                            <button class="hud-btn" onclick="runDbSim('ok')">1. Query Válida (200)</button>
+                            <button class="hud-btn" onclick="runDbSim('conflict')">2. Conflito Versão (409)</button>
+                            <button class="hud-btn" onclick="runDbSim('fail')">3. Falha Conexão DB (503)</button>
+                        </div>
+                        <div id="db-sim-out" class="sim-output">Selecione um cenário para observar como a API trata a persistência e responde ao cliente...</div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Demonstre a diferença visual entre uma operação bem-sucedida, conflito de versão e falha de conexão."
+            },
+            {
+                presenter: "Parte 2: Fernanda (Banco de Dados & APIs)",
+                title: "Criptografia de Dados Sensíveis",
+                subtitle: "Arquivo: backend/src/services/dataEncryption.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/src/services/dataEncryption.js
+const crypto = require('crypto');
+const ALGO = 'aes-256-gcm';
+
+function encryptSensitiveField(plainText, keyHex) {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv(ALGO, Buffer.from(keyHex, 'hex'), iv);
+  const encrypted = Buffer.concat([cipher.update(plainText, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return \`\${iv.toString('hex')}:\${tag.toString('hex')}:\${encrypted.toString('hex')}\`;
+}</code></pre>
+                        <div class="hud-box">
+                            <h4>Análise Técnica</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;"><strong>O que faz:</strong> Cifra campos sensíveis utilizando AES-256-GCM com vetor de inicialização (IV) aleatório e tag de autenticação.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Validação:</strong> Testado em <code>tests/data-encryption.test.js</code>.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Encerre a Parte 2 destacando a proteção criptográfica de dados sensíveis e passe a palavra para Maria Clara."
+            },
+
+            // ================= PARTE 3: MARIA CLARA (Slides 18 a 24) =================
+            {
+                presenter: "Parte 3: Maria Clara (Cibersegurança & RBAC)",
+                title: "Modelo de Autenticação e Sessões",
+                subtitle: "Arquivo: backend/src/sessions.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>Gestão Segura de Identidade</h4>
+                            <ul style="padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.92rem;">
+                                <li>Autenticação baseada em tokens de sessão validados no servidor.</li>
+                                <li>Suporte a segundo fator de autenticação TOTP (<code>services/totp.js</code>).</li>
+                                <li>Expiração automática e revogação imediata de sessões.</li>
+                            </ul>
+                        </div>
+                        <pre><code class="language-javascript">// backend/src/services/totp.js
+const crypto = require('crypto');
+
+function verifyTotpCode(secret, token) {
+  // Validação baseada em janela de tempo RFC 6238
+  const windowStep = Math.floor(Date.now() / 30000);
+  const expected = generateTotpForStep(secret, windowStep);
+  return crypto.timingSafeEqual(
+    Buffer.from(String(token)),
+    Buffer.from(String(expected))
+  );
+}</code></pre>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Destaque o uso de comparação em tempo constante (timingSafeEqual) para mitigar ataques de temporização."
+            },
+            {
+                presenter: "Parte 3: Maria Clara (Cibersegurança & RBAC)",
+                title: "Middleware de Autenticação",
+                subtitle: "Arquivo: backend/src/middleware/auth.js | Status: IMPLEMENTADO",
+                content: `
+                    <pre><code class="language-javascript">// backend/src/middleware/auth.js
+async function requireAuth(req, res, next) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+
+  if (!token) {
+    return res.status(401).json({ error: 'Autenticação obrigatória.' });
+  }
+
+  const session = await sessions.validateSession(token);
+  if (!session) {
+    return res.status(401).json({ error: 'Sessão inválida ou expirada.' });
+  }
+
+  req.user = session.user;
+  next();
+}</code></pre>
+                `,
+                notes: "[Tempo: 1.5 min] Explique como o middleware intercepta o cabeçalho Authorization e injeta o contexto do usuário autenticado na requisição."
+            },
+            {
+                presenter: "Parte 3: Maria Clara (Cibersegurança & RBAC)",
+                title: "RBAC — Controle de Acesso Baseado em Papéis",
+                subtitle: "Separação Estrita de Responsabilidades",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/src/middleware/auth.js - Verificação de Papel
+function requireRole(...allowedRoles) {
+  return (req, res, next) => {
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        error: 'Acesso negado: privilégios insuficientes para esta operação.'
+      });
+    }
+    next();
+  };
+}</code></pre>
+                        <div class="hud-box">
+                            <h4>Princípio do Privilégio Mínimo</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;">Conforme documentado em <code>docs/AUTHORIZATION_MATRIX.md</code>:</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);">O <strong>Administrador Técnico</strong> gerencia configurações e unidades, mas <strong>não possui acesso clínico irrestrito</strong> a prontuários médicos.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Enfatize essa distinção crucial: o administrador técnico não tem acesso irrestrito aos dados clínicos dos pacientes."
+            },
+            {
+                presenter: "Parte 3: Maria Clara (Cibersegurança & RBAC)",
+                title: "Matriz de Permissões Reais",
+                subtitle: "Referência: docs/AUTHORIZATION_MATRIX.md & tests/authorization.test.js",
+                content: `
+                    <div class="hud-box">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--cyan-tech); color: var(--cyan-tech);">
+                                    <th style="padding: 0.6rem;">Papel (Role)</th>
+                                    <th style="padding: 0.6rem;">Gestão Unidades</th>
+                                    <th style="padding: 0.6rem;">Triagem / Sinais</th>
+                                    <th style="padding: 0.6rem;">Conduta Clínica</th>
+                                    <th style="padding: 0.6rem;">Logs Auditoria</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                    <td style="padding: 0.6rem;"><strong>Admin Técnico</strong></td>
+                                    <td style="padding: 0.6rem; color: var(--cyan-tech);">Permitido</td>
+                                    <td style="padding: 0.6rem; color: #FF5555;">Bloqueado</td>
+                                    <td style="padding: 0.6rem; color: #FF5555;">Bloqueado</td>
+                                    <td style="padding: 0.6rem; color: var(--cyan-tech);">Leitura</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                    <td style="padding: 0.6rem;"><strong>Médico</strong></td>
+                                    <td style="padding: 0.6rem; color: #FF5555;">Bloqueado</td>
+                                    <td style="padding: 0.6rem; color: var(--cyan-tech);">Permitido</td>
+                                    <td style="padding: 0.6rem; color: var(--cyan-tech);">Permitido</td>
+                                    <td style="padding: 0.6rem; color: #FF5555;">Bloqueado</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.6rem;"><strong>Enfermagem</strong></td>
+                                    <td style="padding: 0.6rem; color: #FF5555;">Bloqueado</td>
+                                    <td style="padding: 0.6rem; color: var(--cyan-tech);">Permitido</td>
+                                    <td style="padding: 0.6rem; color: #FFAA00;">Restrito</td>
+                                    <td style="padding: 0.6rem; color: #FF5555;">Bloqueado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Apresente a matriz de autorização validada pelos testes automatizados."
+            },
+            {
+                presenter: "Parte 3: Maria Clara (Cibersegurança & RBAC)",
+                title: "Controle por Unidade Institucional",
+                subtitle: "Arquivo: backend/src/services/resourceScope.js & routes/units.js",
+                content: `
+                    <pre><code class="language-javascript">// backend/src/services/resourceScope.js
+function assertUnitScope(user, targetUnitId) {
+  if (!user.unitIds || !user.unitIds.includes(targetUnitId)) {
+    const err = new Error('Usuário não possui vínculo autorizado com esta unidade institucional.');
+    err.statusCode = 403;
+    throw err;
+  }
+}</code></pre>
+                `,
+                notes: "[Tempo: 1 min] Explique o isolamento multi-unidade: mesmo que um médico tenha papel clínico, ele só acessa dados da unidade à qual está vinculado."
+            },
+            {
+                presenter: "Parte 3: Maria Clara (Cibersegurança & RBAC)",
+                title: "Auditoria Imutável (Append-Only)",
+                subtitle: "Arquivo: database/migrations/20261119_audit_append_only.sql",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-sql">-- database/migrations/20261119_audit_append_only.sql
+CREATE OR REPLACE FUNCTION prevent_audit_modification()
+RETURNS TRIGGER AS $$
+BEGIN
+    RAISE EXCEPTION 'Operações UPDATE ou DELETE são proibidas na tabela audit_logs.';
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_audit_immutable
+BEFORE UPDATE OR DELETE ON audit_logs
+FOR EACH ROW EXECUTE FUNCTION prevent_audit_modification();</code></pre>
+                        <div class="hud-box">
+                            <h4>Proteção em Nível de Banco</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;"><strong>O que faz:</strong> Trigger no PostgreSQL impede qualquer alteração ou exclusão de registros de auditoria, mesmo por conexões administrativas diretas.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Validação:</strong> Validado em <code>tests/transactional-audit.test.js</code>.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Destaque o trigger SQL que torna a tabela de auditoria estritamente append-only."
+            },
+            {
+                presenter: "Parte 3: Maria Clara (Cibersegurança & RBAC)",
+                title: "Simulador Interativo de Controle de Acesso",
+                subtitle: "Teste de Decisão RBAC e Vínculo Institucional",
+                content: `
+                    <div class="hud-box">
+                        <div class="sim-bar" style="flex-wrap: wrap;">
+                            <button class="hud-btn" onclick="runRbacSim('doctor_ok')">Médico Vinculado</button>
+                            <button class="hud-btn" onclick="runRbacSim('doctor_no_unit')">Médico Outra Unidade</button>
+                            <button class="hud-btn" onclick="runRbacSim('tech_admin')">Admin Técnico -> Prontuário</button>
+                            <button class="hud-btn" onclick="runRbacSim('unauth')">Não Autenticado</button>
+                        </div>
+                        <div id="rbac-sim-out" class="sim-output">Selecione um perfil acima para simular a tentativa de acesso ao endpoint GET /api/clinical-platform/encounters...</div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Execute os 4 cenários interativos de autorização para demonstrar o comportamento real do middleware e passe a palavra para o Felipe."
+            },
+
+            // ================= PARTE 4: FELIPE (Slides 25 a 33) =================
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Integração com Inteligência Artificial",
+                subtitle: "Arquivo: backend/src/services/aiService.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/src/services/aiService.js
+async function generateClinicalSupportSummary(encounterData) {
+  if (!process.env.AI_API_KEY) {
+    return buildDeterministicFallbackSummary(encounterData);
+  }
+  // Chamada encapsulada com timeout e sanitização
+  const response = await requestProviderWithTimeout(encounterData, 8000);
+  return {
+    summary: response.text,
+    advisoryOnly: true,
+    disclaimer: 'Apoio informativo. Decisão exclusiva do profissional habilitado.'
+  };
+}</code></pre>
+                        <div class="hud-box">
+                            <h4>IA Responsável e Resiliente</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;"><strong>Fallback Determinístico:</strong> Caso a API externa esteja indisponível ou sem chave configurada, o sistema opera com resumo estruturado local.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Papel Auxiliar:</strong> Nunca prescreve ou diagnostica de forma autônoma.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Explique o funcionamento do aiService.js, incluindo o fallback determinístico e o aviso explícito de apoio à decisão."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Fluxo de Processamento da IA",
+                subtitle: "Sanitização, Contexto e Resposta Estruturada",
+                content: `
+                    <div class="grid-3">
+                        <div class="hud-box">
+                            <h4>1. Minimização de Dados</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);">Apenas sinais vitais, queixa principal e histórico relevante são enviados, evitando exposição desnecessária de identificadores.</p>
+                        </div>
+                        <div class="hud-box">
+                            <h4>2. Controle de Timeout</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);">Limite estrito de tempo de resposta impede que latências externas travem o fluxo de atendimento médico.</p>
+                        </div>
+                        <div class="hud-box">
+                            <h4>3. Saída Auditável</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech);">O resultado retorna sinalizado como sugestão auxiliar e registrado no histórico do atendimento.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Detalhe as salvaguardas arquiteturais em torno da integração de IA."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Integridade Clínica e Safety Engine",
+                subtitle: "Arquivo: backend/src/services/safetyEngine.js | Status: IMPLEMENTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// backend/src/services/safetyEngine.js
+function evaluateClinicalSafety(vitals = {}) {
+  const alerts = [];
+  if (typeof vitals.spo2 === 'number' && vitals.spo2 < 90) {
+    alerts.push({ code: 'HYPOXIA_RISK', severity: 'CRITICAL', message: 'Saturação O2 < 90%' });
+  }
+  if (typeof vitals.systolicBp === 'number' && vitals.systolicBp >= 180) {
+    alerts.push({ code: 'HYPERTENSIVE_CRISIS', severity: 'HIGH', message: 'PA Sistólica >= 180 mmHg' });
+  }
+  return { hasAlerts: alerts.length > 0, alerts };
+}</code></pre>
+                        <div class="hud-box">
+                            <h4>Regras Determinísticas de Segurança</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.8rem;">Diferente da IA generativa, o <strong>Safety Engine</strong> executa regras determinísticas auditáveis sobre sinais vitais.</p>
+                            <p style="font-size: 0.9rem; color: var(--cyan-tech);"><strong>Validação:</strong> Verificado pelo script <code>scripts/safety-engine-test.js</code>.</p>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Mostre o contraste entre a IA probabilística e o Safety Engine determinístico para alertas críticos."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Simulação Visual: Processamento Safety Engine",
+                subtitle: "Avaliação em Tempo Real de Sinais Vitais",
+                content: `
+                    <div class="hud-box">
+                        <div class="sim-bar">
+                            <button class="hud-btn" onclick="runSafetySim('normal')">Sinais Estáveis (SpO2 98%, PA 120)</button>
+                            <button class="hud-btn" onclick="runSafetySim('critical')">Alerta Crítico (SpO2 86%, PA 190)</button>
+                        </div>
+                        <div id="safety-sim-out" class="sim-output">Clique em um cenário para processar os parâmetros vitais no Safety Engine...</div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Execute a simulação do motor de segurança clínica."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Testes Automatizados",
+                subtitle: "Diretório: tests/ & scripts/ | Status: TESTADO",
+                content: `
+                    <div class="grid-2">
+                        <pre><code class="language-javascript">// tests/authorization.test.js
+test('bloqueia acesso de admin técnico a dados clínicos', async () => {
+  const res = await request(app)
+    .get('/api/clinical-platform/encounters')
+    .set('Authorization', \`Bearer \${techAdminToken}\`);
+
+  expect(res.status).toBe(403);
+});</code></pre>
+                        <div class="hud-box">
+                            <h4>Cobertura de Testes no Repositório</h4>
+                            <ul style="font-size: 0.85rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                                <li><code>authorization.test.js</code> (RBAC e perfis)</li>
+                                <li><code>resource-scope.test.js</code> (Isolamento de unidade)</li>
+                                <li><code>transactional-audit.test.js</code> (Imutabilidade)</li>
+                                <li><code>data-encryption.test.js</code> (AES-256-GCM)</li>
+                                <li><code>clinical-platform.test.js</code> (Fluxos clínicos)</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1.5 min] Evidencie que as regras de segurança e negócio possuem testes automatizados reais no diretório tests/."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Integração Contínua (GitHub Actions)",
+                subtitle: "Arquivo: .github/workflows/ci.yml | Status: IMPLEMENTADO",
+                content: `
+                    <pre><code class="language-yaml"># .github/workflows/ci.yml
+name: CI Pipeline
+on: [push, pull_request]
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/safety-engine-test.js
+      - run: node scripts/ai-service-test.js</code></pre>
+                `,
+                notes: "[Tempo: 1 min] Mostre o pipeline de CI que executa testes unitários, de segurança e de integração a cada push."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Demonstração Prática da Interface",
+                subtitle: "Evidências do Frontend e Telas Reais (docs/screenshots/)",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>Módulos Implementados no Frontend V2</h4>
+                            <ul style="font-size: 0.88rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li><code>Login.tsx</code>: Autenticação e suporte a MFA/TOTP.</li>
+                                <li><code>Dashboard.tsx</code>: Visão consolidada da unidade.</li>
+                                <li><code>ClinicalPlatform.tsx</code>: Triagem, fila e atendimento.</li>
+                                <li><code>SentinelaAi.tsx</code>: Painel de apoio analítico.</li>
+                                <li><code>InstitutionalAdmin.tsx</code>: Gestão de unidades.</li>
+                            </ul>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Capturas Auditadas no Repositório</h4>
+                            <p style="font-size: 0.88rem; color: var(--gray-tech); margin-bottom: 0.8rem;">O repositório contém capturas reais de execução em <code>docs/screenshots/triagem.png</code> e <code>docs/screenshots/painel-medico.png</code>, além de suíte de paridade (<code>tests/frontend-access.test.js</code>).</p>
+                            <span class="badge-tag implemented">FRONTEND V2 IMPLEMENTADO</span>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Apresente a arquitetura do frontend React (frontend-v2) e referencie as capturas reais presentes no repositório."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Limitações e Evolução Planejada",
+                subtitle: "Transparência Técnica e Roadmap",
+                content: `
+                    <div class="grid-2">
+                        <div class="hud-box">
+                            <h4>Limitações Atuais (Não Reivindicadas)</h4>
+                            <ul style="font-size: 0.88rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--gray-tech);">
+                                <li>Não possui certificação SBIS/CFM ou assinatura digital ICP-Brasil nativa (<strong>PLANEJADO</strong>).</li>
+                                <li>Integração HL7/FHIR com equipamentos hospitalares físicos ainda não implementada (<strong>PLANEJADO</strong>).</li>
+                                <li>Não foi submetido a ensaios clínicos em ambiente hospitalar real.</li>
+                            </ul>
+                        </div>
+                        <div class="hud-box">
+                            <h4>Próximos Passos</h4>
+                            <ul style="font-size: 0.88rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li>Interoperabilidade padrão HL7 FHIR.</li>
+                                <li>Assinatura digital ICP-Brasil para prescrições.</li>
+                                <li>Expansão de métricas de observabilidade.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                notes: "[Tempo: 1 min] Demonstre maturidade acadêmica ao deixar explícito o que está implementado e o que permanece como trabalho futuro."
+            },
+            {
+                presenter: "Parte 4: Felipe (IA, Safety & Testes)",
+                title: "Considerações Finais",
+                subtitle: "Encerramento da Apresentação Técnica",
+                content: `
+                    <div style="text-align: center; margin: auto; max-width: 800px;">
+                        <h2 style="font-family: 'Orbitron'; font-size: 2.2rem; color: var(--cyan-tech); margin-bottom: 1rem;">PROJETO SENTINELA</h2>
+                        <p style="font-size: 1.1rem; color: var(--white-cold); line-height: 1.6; margin-bottom: 1.5rem;">Entregamos uma arquitetura auditável, segura e testada, demonstrando como boas práticas de engenharia de software elevam a confiabilidade de processos críticos na saúde.</p>
+                        <p style="font-family: 'Fira Code'; color: var(--blue-electric);">Obrigado! Estamos à disposição da banca para perguntas.</p>
+                    </div>
+                `,
+                notes: "[Tempo: 0.5 min] Agradeça à banca e inicie o bloco de 10 minutos de perguntas."
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function renderSlide() {
+            const slide = slidesData[currentSlideIndex];
+            const root = document.getElementById('slide-root');
+            const presenterDisplay = document.getElementById('presenter-display');
+            const progressIndicator = document.getElementById('progress-indicator');
+            const notesText = document.getElementById('notes-text');
+
+            presenterDisplay.textContent = slide.presenter;
+            progressIndicator.textContent = `Slide ${String(currentSlideIndex + 1).padStart(2, '0')} / ${slidesData.length}`;
+            notesText.textContent = slide.notes;
+
+            root.innerHTML = `
+                <div class="slide-header">
+                    <h2>${slide.title}</h2>
+                    <div class="slide-subtitle">${slide.subtitle}</div>
+                </div>
+                <div class="slide-content">
+                    ${slide.content}
+                </div>
+            `;
+
+            renderToc();
+            lucide.createIcons();
+            hljs.highlightAll();
+        }
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            tocList.innerHTML = slidesData.map((s, idx) => `
+                <div class="toc-item ${idx === currentSlideIndex ? 'current' : ''}" onclick="goToSlide(${idx})">
+                    ${String(idx + 1).padStart(2, '0')}. ${s.title}
+                </div>
+            `).join('');
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderSlide();
+            document.getElementById('toc-modal').classList.remove('active');
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slidesData.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+            }
+        }
+
+        function toggleNotes() {
+            document.getElementById('speaker-notes').classList.toggle('active');
+        }
+
+        function toggleToc() {
+            document.getElementById('toc-modal').classList.toggle('active');
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        // Simuladores Interativos
+        function runArchSim(type) {
+            const out = document.getElementById('arch-sim-out');
+            if (type === 'valid') {
+                out.innerHTML = `[1] Frontend -> GET /api/clinical-platform/encounters (Header: Bearer valid_token)<br>
+[2] Express Helmet/CORS -> Cabeçalhos validados<br>
+[3] Middleware requireAuth -> Sessão ativa confirmada<br>
+[4] PostgreSQL Pool -> Query parametrizada executada em 12ms<br>
+<span style="color:#4ADE80;">[5] Resposta -> HTTP 200 OK (JSONPayload entregue)</span>`;
+            } else {
+                out.innerHTML = `[1] Frontend -> GET /api/clinical-platform/encounters (Sem Header Authorization)<br>
+[2] Middleware requireAuth -> Token ausente interceptado<br>
+<span style="color:#F87171;">[3] Bloqueio -> HTTP 401 Unauthorized {"error": "Autenticação obrigatória."}</span>`;
+            }
+        }
+
+        function runDbSim(type) {
+            const out = document.getElementById('db-sim-out');
+            if (type === 'ok') {
+                out.innerHTML = `BEGIN TRANSACTION;<br>UPDATE clinical_encounters SET version = 2 WHERE id = 'enc-101' AND version = 1;<br>INSERT INTO audit_logs (...) VALUES (...);<br>COMMIT;<br><span style="color:#4ADE80;">-> HTTP 200 OK: Persistência atômica concluída.</span>`;
+            } else if (type === 'conflict') {
+                out.innerHTML = `UPDATE clinical_encounters SET version = 2 WHERE id = 'enc-101' AND version = 1;<br>-> rowCount === 0 (Registro já está na versão 2)<br><span style="color:#FBBF24;">-> HTTP 409 Conflict: Conflito de concorrência otimista detectado.</span>`;
+            } else {
+                out.innerHTML = `pool.connect() -> ECONNREFUSED / Timeout Neon Cloud<br>ROLLBACK executado no bloco catch<br><span style="color:#F87171;">-> HTTP 503 Service Unavailable: Falha tratada sem exposição de stack trace.</span>`;
+            }
+        }
+
+        function runRbacSim(type) {
+            const out = document.getElementById('rbac-sim-out');
+            if (type === 'doctor_ok') {
+                out.innerHTML = `Usuário: Dra. Ana | Papel: 'medico' | Unidades: ['UNIDADE-01']<br>Alvo: 'UNIDADE-01'<br>1. requireAuth: OK | 2. requireRole: OK | 3. assertUnitScope: OK<br><span style="color:#4ADE80;">-> ACESSO PERMITIDO (HTTP 200 OK)</span>`;
+            } else if (type === 'doctor_no_unit') {
+                out.innerHTML = `Usuário: Dr. Carlos | Papel: 'medico' | Unidades: ['UNIDADE-01']<br>Alvo: 'UNIDADE-02'<br>1. requireAuth: OK | 2. requireRole: OK | 3. assertUnitScope: FALHA<br><span style="color:#F87171;">-> BLOQUEADO (HTTP 403 Forbidden): Sem vínculo institucional com UNIDADE-02.</span>`;
+            } else if (type === 'tech_admin') {
+                out.innerHTML = `Usuário: AdminTI | Papel: 'tech_admin' | Rota: Prontuário Clínico<br>1. requireAuth: OK | 2. requireRole(['medico', 'enfermeiro']): FALHA<br><span style="color:#F87171;">-> BLOQUEADO (HTTP 403 Forbidden): Separação de responsabilidades aplicada.</span>`;
+            } else {
+                out.innerHTML = `Usuário: Anônimo | Token: Inválido<br>1. requireAuth: FALHA<br><span style="color:#F87171;">-> BLOQUEADO (HTTP 401 Unauthorized)</span>`;
+            }
+        }
+
+        function runSafetySim(type) {
+            const out = document.getElementById('safety-sim-out');
+            if (type === 'normal') {
+                out.innerHTML = `Input: { spo2: 98, systolicBp: 120 }<br>SafetyEngine.evaluateClinicalSafety() -> alerts: []<br><span style="color:#4ADE80;">Resultado: { hasAlerts: false } — Parâmetros dentro da faixa segura.</span>`;
+            } else {
+                out.innerHTML = `Input: { spo2: 86, systolicBp: 190 }<br>SafetyEngine.evaluateClinicalSafety() -> 2 regras acionadas:<br><span style="color:#F87171;">[CRITICAL] HYPOXIA_RISK: Saturação O2 < 90%<br>[HIGH] HYPERTENSIVE_CRISIS: PA Sistólica >= 180 mmHg</span>`;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+            if (e.key === 'n' || e.key === 'N') toggleNotes();
+            if (e.key === 't' || e.key === 'T') toggleToc();
+        });
+
+        window.onload = () => {
+            renderSlide();
+        };
+    </script>
+</body>
+</html>
